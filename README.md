@@ -242,7 +242,11 @@ server {
 每条消息除了回复本身，还可能产生额外的模型调用：
 
 - 新对话生成标题：每个对话一次。不需要时传 `app_options={"titles": False}`。
-- 记忆整理：每轮对话结束后一次。改成 `Memory(..., auto_curate=False)` 只保留模型主动记下的内容，或者去掉 `Memory` 插件。
+- 推荐追问：传了 `app_options={"followups": True}` 时，每次运行一次。
+
+- 记忆检索：模型调用 `recall` 查旧对话时，会多出扩展查询和摘要命中结果的调用。改成 `Memory(..., index=None)` 可以关掉归档和 `recall`，只保留笔记。
+
+写笔记不产生额外调用：笔记只在模型调用 `remember` 时写入，lovia 0.9.311 起不再有每轮对话后的自动整理。
 
 ## 安全边界
 
@@ -260,6 +264,7 @@ uv run --extra dev ruff format --check .
 
 - [设计方案](docs/design.md)：选型、请求处理、权限模型、审计、停用、安全边界、已知限制
 - [使用指南](docs/guide.md)：编写 agent、替换认证、全部参数、数据导出与删除
+- [升级到 lovia 0.9.352](docs/upgrade-lovia-0.9.352.md)：从 0.9.235 升级时要改什么
 - [升级到 lovia 0.9.235](docs/upgrade-lovia-0.9.235.md)：从 0.9.128 升级时要改什么
 - [升级到 lovia 0.9.128](docs/upgrade-lovia-0.9.128.md)：从 0.9.114 升级时要改什么
 - [升级到 lovia 0.9.114](docs/upgrade-lovia-0.9.114.md)：从 0.9.112 升级时要改什么

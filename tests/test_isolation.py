@@ -40,6 +40,15 @@ def test_another_owner_looks_exactly_like_a_missing_one(env):
     assert foreign.json() == missing.json()
 
 
+def test_a_users_space_offers_nothing_on_the_servers_desktop(env):
+    # lovia offers "show in Finder" / "open in editor" from an app it takes
+    # for a personal one on this machine: one with no guard of its own.
+    alice = env.as_("alice")
+    assert alice.get("/u/alice/api/info").json()["desktop"] is None
+    r = alice.post("/u/alice/api/workspace/reveal", json={"path": "."})
+    assert r.status_code in (404, 405), r.text
+
+
 def test_signed_out_api_gets_401_and_pages_go_to_login(env):
     anon = env.anon()
     r = anon.get("/u/alice/api/sessions")

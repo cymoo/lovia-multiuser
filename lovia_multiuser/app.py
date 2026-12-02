@@ -62,6 +62,10 @@ _RESERVED = frozenset(
 )
 
 
+async def _dispatched() -> None:
+    """Every tenant's ``create_app(auth=)``: the dispatcher already authorized."""
+
+
 def templates() -> Jinja2Templates:
     tpl = Jinja2Templates(directory=TEMPLATES)
     tpl.env.filters["ts"] = lambda v: (
@@ -263,6 +267,10 @@ def create_multiuser_app(
             db_path=home / "chat.db",
             title=title,
             ui=ui,
+            # The dispatcher has decided by the time a request gets here. An
+            # app with no guard of its own is taken by lovia for a personal
+            # one on this machine, and offers to open files on its desktop.
+            auth=_dispatched,
             **options,
         )
 

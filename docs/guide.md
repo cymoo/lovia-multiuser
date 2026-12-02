@@ -74,10 +74,10 @@ app = create_multiuser_app(
 | --- | --- |
 | `max_background_runs` | 每个用户同时运行的对话数上限，默认 8 |
 | `budget` | 每次运行的 token、时长、工具调用上限（`RunBudget`） |
-| `max_turns` | 每次运行的最大轮数，默认 50 |
+| `max_turns` | 每次运行的最大轮数，默认 200 |
 | `titles` | 是否用模型生成对话标题，默认开 |
 | `followups` | 回复后给出推荐追问，默认关；每次运行多一次模型调用 |
-| `approval_timeout` | 工具审批的等待超时（秒） |
+| `suspend_after` | 审批卡片多少秒没人回答就把运行挂起（让出名额，回答后继续）；默认一直等 |
 
 `app_options` 不能包含 `db_path`、`store`、`session`、`ui`、`title`、`token`、`auth`，这些由本项目统一设置；也不能包含 `lifespan`，本项目只运行 lovia 自己的 lifespan，传入的不会执行。
 
