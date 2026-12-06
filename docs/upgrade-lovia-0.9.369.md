@@ -78,6 +78,9 @@ Agent(
 - **子代理任务的身份放在工具结果的 raw 里（0.9.366）。** 升级前的对话里，早先的子代理任务不能再追问，卡片上也没有
   “查看任务”按钮。
 - **官方 Anthropic 接口默认开启 prompt caching（0.9.368）。** 经网关访问时不变。
+- **`Tenants` 改用 lovia 文档里的写法进入每个用户应用的 lifespan**：`app.router.lifespan_context(app)`，不再读
+  `app.state.deps`（lovia 的内部对象）。行为不变：停用用户的应用仍然不进入 lifespan。自己挂载 `create_app()`
+  应用的地方也这样写。
 - **`app_options` 里不适合放的参数**和之前一样：`workspaces`、`config_runtime`、`question_channel`、`run_deps`，
   理由见[升级到 0.9.352](upgrade-lovia-0.9.352.md)。
 

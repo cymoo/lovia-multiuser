@@ -43,8 +43,9 @@ class Tenants:
                 tenant = _Tenant(self._build(user), live)
                 if live:
                     # Starlette never runs a mounted app's lifespan: enter it here.
-                    deps = tenant.app.state.deps
-                    await tenant.stack.enter_async_context(deps.lifespan())
+                    await tenant.stack.enter_async_context(
+                        tenant.app.router.lifespan_context(tenant.app)
+                    )
                 self._tenants[user.id] = tenant
             return tenant.app
 
