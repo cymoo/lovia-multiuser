@@ -63,7 +63,8 @@ def test_logout_clears_the_cookie_and_the_drafts(env):
         or "Max-Age=0" in r.headers["set-cookie"]
     )
     page = env.anon().get("/login?bye=1").text
-    assert "已退出登录" in page and "lovia-draft:" in page
+    assert "已退出登录" in page
+    assert "lovia-draft:" in page and "lovia-tray:" in page
 
 
 def test_home_routes_by_role(env):

@@ -160,8 +160,10 @@ def agents(user: User, home: Path) -> Agent:
         instructions=f"You are a helpful assistant. The person you are talking to is {user.name}.",
         model=MODEL,
         tools=[...],  # 你的工具
-        workspace=Workspace.local(str(home / "files"), mode="readonly"),
-        plugins=[Memory(home / "memory")],
+        plugins=[
+            Workspace.local(str(home / "files"), mode="readonly"),  # 工作区放第一个
+            Memory(home / "memory"),
+        ],
     )
 ```
 
@@ -204,7 +206,8 @@ data/
   secret             登录 cookie 的签名密钥，丢失后所有人需重新登录
   users/<id>/
     chat.db          对话、运行记录、定时任务
-    files/           工作区，上传的文件在 files/uploads/
+    attachments/     对话里上传的附件，每个对话一个文件夹
+    files/           工作区
     memory/          记忆
 ```
 
@@ -264,6 +267,7 @@ uv run --extra dev ruff format --check .
 
 - [设计方案](docs/design.md)：选型、请求处理、权限模型、审计、停用、安全边界、已知限制
 - [使用指南](docs/guide.md)：编写 agent、替换认证、全部参数、数据导出与删除
+- [升级到 lovia 0.9.369](docs/upgrade-lovia-0.9.369.md)：从 0.9.352 升级时要改什么
 - [升级到 lovia 0.9.352](docs/upgrade-lovia-0.9.352.md)：从 0.9.235 升级时要改什么
 - [升级到 lovia 0.9.235](docs/upgrade-lovia-0.9.235.md)：从 0.9.128 升级时要改什么
 - [升级到 lovia 0.9.128](docs/upgrade-lovia-0.9.128.md)：从 0.9.114 升级时要改什么

@@ -39,14 +39,16 @@
   </form>
   {% if bye %}
   <script>
-    // The chat UI keeps one origin's storage for every user: unsent drafts and
-    // folded folder groups in localStorage, the open folder and file in this
-    // tab's sessionStorage. Drop them on sign-out so the next person on this
-    // browser doesn't see them. Preferences (theme, language) stay.
+    // The chat UI keeps one origin's storage for every user: unsent drafts,
+    // attachment trays and folded folder groups in localStorage, the open
+    // folder and file in this tab's sessionStorage. Drop them on sign-out so
+    // the next person on this browser doesn't see them. Preferences (theme,
+    // language) stay.
     const USER_DATA = ['lovia-followups', 'lovia-runs-seen', 'lovia-workspace-collapsed'];
+    const USER_PREFIXES = ['lovia-draft:', 'lovia-tray:'];
     try {
       for (const key of Object.keys(localStorage)) {
-        if (key.startsWith('lovia-draft:') || USER_DATA.includes(key)) {
+        if (USER_PREFIXES.some((p) => key.startsWith(p)) || USER_DATA.includes(key)) {
           localStorage.removeItem(key);
         }
       }

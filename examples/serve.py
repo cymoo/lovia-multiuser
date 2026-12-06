@@ -43,10 +43,12 @@ def agents(user: User, home: Path) -> Agent:
             f"{user.name}. Reply in their language.\n\n" + SURFACE_NOTE
         ),
         model=MODEL,
-        # Uploads land in files/uploads/; the agent reads them but can't write
-        # files or run commands.
-        workspace=Workspace.local(str(files), mode="readonly"),
-        plugins=[Memory(home / "memory")],
+        plugins=[
+            # The agent reads files/ but can't write files or run commands.
+            # The workspace goes first.
+            Workspace.local(str(files), mode="readonly"),
+            Memory(home / "memory"),
+        ],
     )
 
 

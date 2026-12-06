@@ -11,13 +11,15 @@ def agents(user: User, home: Path) -> Agent:
     return Agent(
         name="assistant",
         model=MODEL,
-        workspace=Workspace.local(str(home / "files"), mode="readonly"),
-        plugins=[Memory(home / "memory")],
+        plugins=[
+            Workspace.local(str(home / "files"), mode="readonly"),
+            Memory(home / "memory"),
+        ],
         tools=order_tools(user),  # 绑定到该用户的工具
     )
 ```
 
-- 工作区和 Memory 放在 `home` 下。
+- 工作区和 Memory 放在 `home` 下。工作区是插件，放在 `plugins` 的第一个。
 - 工作区只用 `readonly` 或不用；`coding` / `trusted` 会让用户读到其他人的数据（见设计方案"安全边界"）。
 - 需要以用户身份访问业务数据的工具，在这里用闭包绑定 `user`，参考 `examples/per_user_tools.py`。模型永远不提供用户 id。
 - 也可以返回 `{"name": agent, ...}`，给用户多个 agent，聊天界面会出现 agent 选择框。

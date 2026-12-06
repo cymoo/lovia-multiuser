@@ -528,16 +528,16 @@ wheels = [
 
 [[package]]
 name = "lovia"
-version = "0.9.352"
+version = "0.9.369"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/50/51/1ee56ca92af1b1c99ffa845b13acc77c8b6f5111eb318264d9fea756b776/lovia-0.9.352.tar.gz", hash = "sha256:44450b1d2d6958eb797249a624c9d31d12540b276345c45e249fa61d8d4b71a5", size = 4170622, upload-time = "2026-12-02T08:40:15.973Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3a/03/4cf4054c24a627711e1e10432308bfccb09d10ee970b88a8576fe6ab1f82/lovia-0.9.369.tar.gz", hash = "sha256:ce478d386f4fe7b3898fee3cf9badeac87de4c9ba25dec75a13215af99b5996b", size = 4749321, upload-time = "2026-12-06T16:06:20.14Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4e/83/e9711e11056823a29e442dfdaeb82d1ea949563975383e406d2321a98ecd/lovia-0.9.352-py3-none-any.whl", hash = "sha256:62b745ed72a39d5e69e2d53b9383bf5a5b0330853bf9694027756f6d25d0994f", size = 2489169, upload-time = "2026-12-02T08:40:13.437Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/3a/44d3858ffc2ced25fca5415c82c77e8f290b3563a077e7eb7c5caf722bc4/lovia-0.9.369-py3-none-any.whl", hash = "sha256:1583c9e16ba7406cc3fc7512bba54a683574c743de5fba01b8a16038a5f1c2f9", size = 2725958, upload-time = "2026-12-06T16:06:17.754Z" },
 ]
 
 [package.optional-dependencies]
@@ -572,7 +572,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "lovia", extras = ["web"], specifier = ">=0.9.352" },
+    { name = "lovia", extras = ["web"], specifier = ">=0.9.369" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "python-dotenv", specifier = ">=1.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
