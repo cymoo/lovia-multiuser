@@ -75,8 +75,8 @@ def main() -> None:
         auth=auth,
         title="Assistant",
         chat_ui=ChatUI(
-            empty_title="有什么可以帮你？",
-            empty_description="可以上传文件让我阅读，我也会记住你告诉我的偏好。",
+            welcome_title="有什么可以帮你？",
+            welcome_description="可以上传文件让我阅读，我也会记住你告诉我的偏好。",
         ),
         app_options={"max_background_runs": 4},
     )
