@@ -55,8 +55,9 @@ UI_REFRESH = frozenset(
         "/api/schedules",
     }
 )
-# create_app() options this app owns for every tenant. ``lifespan`` too: Tenants
-# enters lovia's own lifespan, so one passed here would silently never run.
+# create_app() options this app owns for every tenant. ``lifespan`` too: a
+# dormant tenant never enters it, so what it opened would be missing exactly
+# where an admin reads a disabled user's records.
 _RESERVED = frozenset(
     {"db_path", "store", "session", "ui", "title", "token", "auth", "lifespan"}
 )

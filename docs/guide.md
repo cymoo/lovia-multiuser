@@ -81,7 +81,7 @@ app = create_multiuser_app(
 | `followups` | 回复后给出推荐追问，默认关；每次运行多一次模型调用 |
 | `suspend_after` | 审批卡片多少秒没人回答就把运行挂起（让出名额，回答后继续）；默认一直等 |
 
-`app_options` 不能包含 `db_path`、`store`、`session`、`ui`、`title`、`token`、`auth`，这些由本项目统一设置；也不能包含 `lifespan`，本项目只运行 lovia 自己的 lifespan，传入的不会执行。
+`app_options` 不能包含 `db_path`、`store`、`session`、`ui`、`title`、`token`、`auth`，这些由本项目统一设置；也不能包含 `lifespan`：停用用户的应用不进入 lifespan，它打开的资源恰好在管理员查看该用户记录时缺席。
 
 ## 数据导出与删除
 
