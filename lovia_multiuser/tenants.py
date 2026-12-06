@@ -13,19 +13,24 @@ from contextlib import AsyncExitStack
 from dataclasses import dataclass, field
 
 from fastapi import FastAPI
+from lovia.web import ChatStore
 
 from .accounts import User
+
+Build = Callable[[User], "tuple[FastAPI, ChatStore]"]
+"""Build ``user``'s app, returning it with the store it was built on."""
 
 
 @dataclass
 class _Tenant:
     app: FastAPI
+    store: ChatStore
     live: bool
     stack: AsyncExitStack = field(default_factory=AsyncExitStack)
 
 
 class Tenants:
-    def __init__(self, build: Callable[[User], FastAPI]) -> None:
+    def __init__(self, build: Build) -> None:
         self._build = build
         self._tenants: dict[str, _Tenant] = {}
         self._locks: dict[str, asyncio.Lock] = {}
@@ -33,6 +38,13 @@ class Tenants:
     async def get(self, user: User) -> FastAPI:
         """``user``'s app: live for an active account, dormant for a disabled
         one. A cached app of the other kind is closed and rebuilt."""
+        return (await self._get(user)).app
+
+    async def store(self, user: User) -> ChatStore:
+        """The chat store ``user``'s app (as :meth:`get` gives it) serves."""
+        return (await self._get(user)).store
+
+    async def _get(self, user: User) -> _Tenant:
         live = not user.disabled
         async with self._locks.setdefault(user.id, asyncio.Lock()):
             tenant = self._tenants.get(user.id)
@@ -40,14 +52,14 @@ class Tenants:
                 await self._close(user.id)
                 tenant = None
             if tenant is None:
-                tenant = _Tenant(self._build(user), live)
+                tenant = _Tenant(*self._build(user), live)
                 if live:
                     # Starlette never runs a mounted app's lifespan: enter it here.
                     await tenant.stack.enter_async_context(
                         tenant.app.router.lifespan_context(tenant.app)
                     )
                 self._tenants[user.id] = tenant
-            return tenant.app
+            return tenant
 
     def is_live(self, user_id: str) -> bool:
         tenant = self._tenants.get(user_id)

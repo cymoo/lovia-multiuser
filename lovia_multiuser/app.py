@@ -132,7 +132,7 @@ class MultiUser:
         the admin console never creates any."""
         if not self.has_data(user.id):
             return None
-        return (await self.tenants.get(user)).state.deps.store
+        return await self.tenants.store(user)
 
     async def reconcile(self) -> None:
         """Converge the live apps on the directory: close those of disabled or
@@ -259,12 +259,16 @@ def create_multiuser_app(
 
     ui = replace(chat_ui or ChatUI(), assets=TEMPLATES / "chat", login_url=login_url)
 
-    def build(user: User) -> FastAPI:
+    def build(user: User) -> tuple[FastAPI, ChatStore]:
         home = mu.home(user.id)
         home.mkdir(parents=True, exist_ok=True)
-        return create_app(
-            agent_factory(user, home),
-            db_path=home / "chat.db",
+        agents = agent_factory(user, home)
+        # What create_app(db_path=) builds; kept here for the admin console.
+        # Attachments sit beside it, in home/attachments/.
+        store = ChatStore.sqlite(home / "chat.db")
+        app = create_app(
+            agents,
+            store=store,
             title=title,
             ui=ui,
             # The dispatcher has decided by the time a request gets here. An
@@ -273,6 +277,7 @@ def create_multiuser_app(
             auth=_dispatched,
             **options,
         )
+        return app, store
 
     mu = MultiUser(
         directory=directory,

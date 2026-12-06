@@ -81,6 +81,10 @@ Agent(
 - **`Tenants` 改用 lovia 文档里的写法进入每个用户应用的 lifespan**：`app.router.lifespan_context(app)`，不再读
   `app.state.deps`（lovia 的内部对象）。行为不变：停用用户的应用仍然不进入 lifespan。自己挂载 `create_app()`
   应用的地方也这样写。
+- **每个用户的 `ChatStore` 由本项目自己建**：`build` 用 `ChatStore.sqlite(home / "chat.db")` 建好后以
+  `create_app(store=)` 传入，并把它留在 `Tenants` 里给管理后台用，不再从 `app.state.deps.store` 读回。这正是
+  `create_app(db_path=)` 原来在内部做的事，`chat.db` 和旁边的 `attachments/` 位置都不变。换掉了 `build` 的话，
+  它现在要返回 `(app, store)`。
 - **`app_options` 里不适合放的参数**和之前一样：`workspaces`、`config_runtime`、`question_channel`、`run_deps`，
   理由见[升级到 0.9.352](upgrade-lovia-0.9.352.md)。
 
